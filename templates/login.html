@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</head>
+<body>
+
+<div class="card">
+    <h2>Welcome Back 👋</h2>
+
+    <!-- ✅ IMPORTANT: use url_for instead of "/" -->
+    <form method="POST" action="{{ url_for('login') }}">
+
+        <input type="email"
+               name="email"
+               placeholder="Enter Email"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Enter Password"
+               required>
+
+        <button type="submit" class="primary-btn">
+            Login
+        </button>
+
+    </form>
+
+    <!-- ✅ Flash Messages (clean version) -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-container">
+            {% for msg in messages %}
+                <p class="flash">{{ msg }}</p>
+            {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <!-- ✅ Added forgot password -->
+    <p class="link">
+        <a href="{{ url_for('forgot_password') }}">
+            Forgot Password?
+        </a>
+    </p>
+
+    <p class="link">
+        Don’t have an account?
+        <a href="{{ url_for('signup') }}">Sign up</a>
+    </p>
+
+</div>
+
+</body>
+</html>

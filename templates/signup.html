@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Signup</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h2>Create Account ✨</h2>
+
+    <!-- Use url_for instead of hardcoding -->
+    <form method="POST" action="{{ url_for('signup') }}">
+
+        <input 
+            type="text" 
+            name="name" 
+            placeholder="Full Name"
+            required
+        >
+
+        <input 
+            type="email" 
+            name="email" 
+            placeholder="Email"
+            required
+        >
+
+        <input 
+            type="password" 
+            name="password" 
+            placeholder="Password"
+            minlength="6"
+            required
+        >
+
+        <!-- ⭐ Confirm Password (VERY IMPORTANT in real apps) -->
+        <input 
+            type="password" 
+            name="confirm_password" 
+            placeholder="Confirm Password"
+            minlength="6"
+            required
+        >
+
+        <button type="submit" class="primary-btn">
+            Sign Up
+        </button>
+
+    </form>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+            <p class="flash">{{ msg }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <p class="link">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login</a>
+    </p>
+
+</div>
+
+</body>
+</html>

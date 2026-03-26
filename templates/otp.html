@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="card">
+    <h2>Enter OTP 🔐</h2>
+
+    <form method="POST">
+
+        <input type="text"
+               name="otp"
+               placeholder="Enter 6-digit OTP"
+               required>
+
+        <button class="primary-btn">
+            Verify OTP
+        </button>
+
+        <div style="margin-top:15px;">
+    <p id="timer" style="margin-top:10px; color:gray;">
+    Resend OTP in <span id="countdown">30</span>s
+</p>
+
+<a id="resendBtn" href="{{ url_for('resend_otp') }}" 
+   style="pointer-events: none; color: gray; text-decoration: none;">
+   🔄 Resend OTP
+</a>
+</div>
+
+        
+
+    </form>
+
+    <!-- Flash messages -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for msg in messages %}
+            <p style="color:red;">{{ msg }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+</div>
+
+<script id="timer-script">
+let timeLeft = 30;
+
+let countdownElement = document.getElementById("countdown");
+let resendBtn = document.getElementById("resendBtn");
+let timerText = document.getElementById("timer");
+
+let timer = setInterval(() => {
+    timeLeft--;
+    countdownElement.innerText = timeLeft;
+
+    if (timeLeft <= 0) {
+        clearInterval(timer);
+
+        timerText.innerText = "Didn't receive OTP?";
+        resendBtn.style.pointerEvents = "auto";
+        resendBtn.style.color = "#6c63ff";
+    }
+}, 1000);
+</script>
+
+</body>
+</html>
